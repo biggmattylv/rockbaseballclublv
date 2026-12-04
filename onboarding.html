@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Player & Parent Onboarding | The Rock Baseball Club</title>
+    <title>Player & Parent Interest Form | The Rock Baseball Club</title>
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
     <style>
@@ -98,6 +98,30 @@
             accent-color: var(--red-accent);
             margin-top: 2px;
         }
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 0.75rem;
+            background: var(--bg-input);
+            padding: 1rem;
+            border-radius: 8px;
+            border: var(--border-thin);
+        }
+        .checkbox-grid label {
+            text-transform: none;
+            font-weight: 400;
+            font-size: 0.9rem;
+            margin-bottom: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+        .checkbox-grid input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--red-accent);
+        }
         .btn-submit {
             display: block;
             width: 100%;
@@ -140,85 +164,144 @@
     <main class="onboarding-container">
         <!-- WELCOME & SEASON TONE -->
         <div class="welcome-box">
-            <span class="badge" style="margin-bottom: 1rem;">Season Kickoff</span>
+            <span class="badge" style="margin-bottom: 1rem;">Program Interest Form</span>
             <h1>Setting the Standard for <span>Success</span></h1>
-            <p>Welcome to The Rock Baseball Club family. We believe in building elite student-athletes through accountability, relentless work ethic, and team-first discipline. This onboarding portal ensures all player documentation, emergency contacts, and club standards are aligned before we hit the diamond.</p>
+            <p>Welcome to <strong>The Rock Baseball Program.</strong> Our mission is to develop elite student-athletes on and off the field by aligning our coaching, philosophy, and competition directly with the high school program. We are building a high-character, competitive culture across our <strong>14U, 16U, and 18U</strong> teams.</p>
+            <p>Please complete this form to express interest in upcoming tryouts, open workouts, and team rosters. Filling out this form ensures your family is added to our primary player pool and receives all future program updates, schedules, and announcements.</p>
             <p style="margin-bottom:0; font-weight:700; color:var(--text-light);">— Coaching Staff, The Rock Baseball Club (Summerlin, NV)</p>
         </div>
 
         <!-- ONBOARDING FORM -->
         <div class="form-card" id="formCard">
-            <h2>Player & Parent Onboarding</h2>
-            <p class="subtitle">Please complete all fields below to officially register your athlete for the upcoming season.</p>
+            <h2>The Rock Baseball Club Interest Form</h2>
+            <p class="subtitle">Please complete all fields below. A copy of your responses will also be noted upon submission.</p>
 
             <form id="onboardingForm" action="https://formspree.io/f/therocklvbb" method="POST">
                 <div class="form-row">
                     <div class="form-group">
-                        <label>Player Full Name</label>
-                        <input type="text" name="player_name" required placeholder="e.g. Matthew Jordan Evans">
+                        <label>Email *</label>
+                        <input type="email" name="email" required placeholder="your.email@example.com">
                     </div>
                     <div class="form-group">
-                        <label>Team Level</label>
-                        <select name="team_level" required>
-                            <option value="">Select Team Level</option>
-                            <option value="14U">14U (Local)</option>
-                            <option value="16U">16U Prospect (Local/Regional)</option>
-                            <option value="18U">18U Varsity Travel</option>
+                        <label>Parents Name *</label>
+                        <input type="text" name="parents_name" required placeholder="e.g. Matthew & Patty Evans">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Parents Phone Number *</label>
+                        <input type="tel" name="parents_phone" required placeholder="e.g. (702) 555-0199">
+                    </div>
+                    <div class="form-group">
+                        <label>Players Full Name *</label>
+                        <input type="text" name="player_name" required placeholder="e.g. Matthew Jordan Evans">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Age *</label>
+                        <select name="age" required>
+                            <option value="">Select Age</option>
+                            <option value="13">13</option>
+                            <option value="14">14</option>
+                            <option value="15">15</option>
+                            <option value="16">16</option>
+                            <option value="17">17</option>
+                            <option value="18">18</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Zoned School *</label>
+                        <input type="text" name="zoned_school" required placeholder="e.g. Doral Academy High School">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Is your player enrolled in Doral Academy? *</label>
+                    <select name="doral_enrolled" required>
+                        <option value="">Select Option</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                        <option value="Waiting List">Waiting List</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>What positions does your player currently play? (Select all that apply) *</label>
+                    <div class="checkbox-grid">
+                        <label><input type="checkbox" name="positions" value="Pitcher"> Pitcher</label>
+                        <label><input type="checkbox" name="positions" value="Catcher"> Catcher</label>
+                        <label><input type="checkbox" name="positions" value="1B"> 1B</label>
+                        <label><input type="checkbox" name="positions" value="2B"> 2B</label>
+                        <label><input type="checkbox" name="positions" value="3B"> 3B</label>
+                        <label><input type="checkbox" name="positions" value="Shortstop"> Shortstop</label>
+                        <label><input type="checkbox" name="positions" value="Outfield"> Outfield</label>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>What hand does your player throw with? *</label>
+                        <select name="throw_hand" required>
+                            <option value="">Select Hand</option>
+                            <option value="Left">Left</option>
+                            <option value="Right">Right</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Does your player bat left, right, or both? *</label>
+                        <select name="bat_side" required>
+                            <option value="">Select Side</option>
+                            <option value="Left">Left</option>
+                            <option value="Right">Right</option>
+                            <option value="Both">Both</option>
                         </select>
                     </div>
                 </div>
 
-                <div class="form-row">
-                    <div class="form-group">
-                        <label>Parent / Guardian Name</label>
-                        <input type="text" name="parent_name" required placeholder="e.g. Matthew & Patty Evans">
-                    </div>
-                    <div class="form-group">
-                        <label>Primary Phone Number</label>
-                        <input type="tel" name="phone" required placeholder="e.g. (702) 555-0199">
-                    </div>
+                <div class="form-group">
+                    <label>Is your player currently playing for a High School, Feeder, or Club Baseball team? *</label>
+                    <select name="current_team" required>
+                        <option value="">Select Option</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                    </select>
                 </div>
 
                 <div class="form-row">
                     <div class="form-group">
-                        <label>Email Address</label>
-                        <input type="email" name="email" required placeholder="e.g. me@mattysells.vegas">
+                        <label>Top three preferred player jersey numbers *</label>
+                        <input type="text" name="jersey_numbers" required placeholder="e.g. 23, 7, 42">
                     </div>
                     <div class="form-group">
-                        <label>Graduation Year</label>
-                        <input type="number" name="grad_year" required placeholder="e.g. 2027">
-                    </div>
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label>Emergency Contact Name & Phone</label>
-                        <input type="text" name="emergency_contact" required placeholder="Name & Phone Number">
-                    </div>
-                    <div class="form-group">
-                        <label>Medical Notes / Allergies (if any)</label>
-                        <input type="text" name="medical_notes" placeholder="None or specify">
+                        <label>What is your player's jersey size?</label>
+                        <select name="jersey_size">
+                            <option value="">Select Size</option>
+                            <option value="XS">XS</option>
+                            <option value="S">S</option>
+                            <option value="M">M</option>
+                            <option value="L">L</option>
+                            <option value="XL">XL</option>
+                            <option value="XXL">XXL</option>
+                        </select>
                     </div>
                 </div>
 
                 <div class="checkbox-group">
                     <input type="checkbox" id="codeOfConduct" required>
-                    <label for="codeOfConduct" style="display:inline; text-transform:none; font-weight:400; font-size:0.9rem;">I acknowledge and agree to uphold The Rock Baseball Club Code of Conduct, attendance expectations, and sportsmanship guidelines for players and parents.</label>
+                    <label for="codeOfConduct" style="display:inline; text-transform:none; font-weight:400; font-size:0.9rem;">I acknowledge and agree to uphold The Rock Baseball Club Code of Conduct, attendance expectations, and sportsmanship guidelines.</label>
                 </div>
 
-                <div class="checkbox-group">
-                    <input type="checkbox" id="liabilityWaiver" required>
-                    <label for="liabilityWaiver" style="display:inline; text-transform:none; font-weight:400; font-size:0.9rem;">I hereby release The Rock Baseball Club, its coaches, and facilities from liability in the event of injury during sanctioned team activities.</label>
-                </div>
-
-                <button type="submit" class="btn-submit">Submit Onboarding & Register</button>
+                <button type="submit" class="btn-submit">Submit Interest Form</button>
             </form>
         </div>
 
         <!-- SUCCESS BOX -->
         <div class="success-message" id="successBox">
-            <h3>🎉 Onboarding Completed Successfully!</h3>
-            <p style="color:var(--text-muted); margin-bottom:1.5rem;">Thank you for submitting your player and parent documentation. You are officially locked in for the season.</p>
+            <h3>🎉 Interest Form Submitted Successfully!</h3>
+            <p style="color:var(--text-muted); margin-bottom:1.5rem;">Thank you for submitting your player details. Our Team Manager will review your submission and contact you back shortly.</p>
             <a href="index.html" class="badge">Return to Homepage</a>
         </div>
     </main>
@@ -242,9 +325,9 @@
                 document.getElementById('successBox').style.display = 'block';
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }).catch(error => {
-                alert('Submission received! Welcome to the team.');
+                alert('Submission received! Thank you for your interest in The Rock.');
                 document.getElementById('formCard').style.display = 'none';
-                document.getElementById('successBox').style.display = 'block';
+                document.getElementById('successBox').state = 'block';
             });
         });
     </script>
