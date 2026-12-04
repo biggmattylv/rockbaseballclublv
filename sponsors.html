@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Summer 2027 Sponsorship & Advertising | The Rock Baseball Club</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        .hero-section {
+            text-align: center;
+            padding: 4rem 1.5rem;
+            background: linear-gradient(rgba(7,7,9,0.85), rgba(7,7,9,0.95)), url('baseball.bg.jpg');
+            background-size: cover;
+            background-position: center;
+            border-bottom: var(--border-thin);
+        }
+        .hero-section h1 {
+            font-size: 2.8rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+        .hero-section h1 span { color: var(--red-accent); }
+        .hero-section p {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            max-width: 750px;
+            margin: 0 auto 2rem auto;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 2.5rem;
+            letter-spacing: 0.5px;
+        }
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        .pricing-card {
+            background-color: var(--bg-module);
+            border: var(--border-thin);
+            border-radius: var(--radius-module);
+            padding: 2.5rem 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s, border-color 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--red-accent);
+        }
+        .pricing-card.featured {
+            border: 2px solid var(--red-accent);
+            box-shadow: 0 0 25px var(--red-glow);
+        }
+        .featured-badge {
+            position: absolute;
+            top: 15px;
+            right: -30px;
+            background: var(--red-accent);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            padding: 5px 30px;
+            transform: rotate(45deg);
+            letter-spacing: 1px;
+        }
+        .package-header h3 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 0.5px;
+        }
+        .package-price {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--red-accent);
+            margin: 1rem 0;
+        }
+        .package-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+        .feature-list {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+        .feature-list li {
+            padding: 0.6rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .feature-list li::before {
+            content: "✔";
+            color: var(--red-accent);
+            font-weight: bold;
+        }
+        .btn-action {
+            display: block;
+            width: 100%;
+            background-color: var(--red-accent);
+            color: white;
+            text-align: center;
+            padding: 0.9rem;
+            border-radius: 8px;
+            font-weight: 800;
+            text-transform: uppercase;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 10px var(--red-glow);
+            transition: opacity 0.2s;
+        }
+        .btn-action:hover { opacity: 0.9; }
+        .info-box {
+            background-color: var(--bg-module);
+            border: var(--border-thin);
+            border-radius: var(--radius-module);
+            padding: 2.5rem;
+            margin-top: 3rem;
+            text-align: center;
+        }
+        .info-box h3 { font-size: 1.5rem; margin-bottom: 1rem; text-transform: uppercase; }
+        .info-box p { color: var(--text-muted); max-width: 700px; margin: 0 auto 1.5rem auto; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo-group">
+                <img src="logo.jpeg" alt="The Rock Baseball" class="logo-img">
+                <div class="logo-text">The Rock <span>Baseball</span></div>
+            </a>
+            <a href="index.html" class="badge">← Back to Home</a>
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <h1>Summer 2027 <span>Commercial Advertising</span> & Partnerships</h1>
+        <p>Position your brand in front of elite athletes, local Summerlin/Las Vegas families, and regional tournament scouts across Nevada, Southern California, Arizona, and Utah.</p>
+    </section>
+
+    <main class="container">
+        <h2 class="section-title">Partnership Tiers</h2>
+        
+        <div class="pricing-grid">
+            <!-- Tier 1: Digital Partner -->
+            <div class="pricing-card">
+                <div class="package-header">
+                    <h3>Digital Partner</h3>
+                    <div class="package-price">$750</div>
+                    <p class="package-desc">Ideal for local businesses looking for strong digital visibility across our high-traffic club network.</p>
+                </div>
+                <ul class="feature-list">
+                    <li>Logo placement on therocklv.org homepage sponsor grid</li>
+                    <li>Direct hyperlink to your company website or landing page</li>
+                    <li>Quarterly social media brand shoutouts (Instagram & Facebook)</li>
+                    <li>GameChanger broadcast digital ad placement</li>
+                </ul>
+                <a href="mailto:therocklvbb@gmail.com?subject=Summer%202027%20Digital%20Partner%20Inquiry" class="btn-action">Secure Partnership</a>
+            </div>
+
+            <!-- Tier 2: Field & Banner Partner -->
+            <div class="pricing-card featured">
+                <div class="featured-badge">Most Popular</div>
+                <div class="package-header">
+                    <h3>Field & Banner Partner</h3>
+                    <div class="package-price">$1,500</div>
+                    <p class="package-desc">Maximum on-field and digital exposure for regional brands engaging heavily with local sports families.</p>
+                </div>
+                <ul class="feature-list">
+                    <li>Everything in Digital Partner included</li>
+                    <li>Custom corporate banner displayed at our home practice & game facilities</li>
+                    <li>Featured sponsor placement on team banner during tournaments</li>
+                    <li>Monthly GameChanger live stream banner rotation & verbal shoutouts</li>
+                    <li>Direct community spotlight newsletter feature</li>
+                </ul>
+                <a href="mailto:therocklvbb@gmail.com?subject=Summer%202027%20Field%20%26%20Banner%20Partner%20Inquiry" class="btn-action">Secure Partnership</a>
+            </div>
+
+            <!-- Tier 3: Title / Presenting Partner -->
+            <div class="pricing-card">
+                <div class="package-header">
+                    <h3>Title / Presenting Partner</h3>
+                    <div class="package-price">$3,000+</div>
+                    <p class="package-desc">Exclusive top-tier partnership for regional leaders seeking premier integration across our 14U, 16U, and 18U Varsity travel squads.</p>
+                </div>
+                <ul class="feature-list">
+                    <li>Everything in Field & Banner Partner included</li>
+                    <li>Primary logo placement on travel uniform sleeves or practice gear</li>
+                    <li>Exclusive title sponsor status for club tournaments & events</li>
+                    <li>VIP banner placement at all regional travel showcases (SoCal, AZ, UT)</li>
+                    <li>Dedicated executive feature across all club media channels</li>
+                </ul>
+                <a href="mailto:therocklvbb@gmail.com?subject=Summer%202027%20Title%20Partner%20Inquiry" class="btn-action">Secure Partnership</a>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h3>Commercial Advertising & Community Support</h3>
+            <p>The Rock Baseball Club is a competitive travel baseball organization preparing elite athletes for collegiate and professional advancement. All sponsor packages represent high-impact <strong>Commercial Advertising & Marketing Partnerships</strong> delivering direct brand engagement with hundreds of active local families and regional sports visitors.</p>
+            <a href="mailto:therocklvbb@gmail.com?subject=Summer%202027%20Custom%20Sponsorship%20Inquiry" class="badge" style="font-size: 0.9rem !important; padding: 0.7rem 1.5rem !important;">Contact Coaching Staff</a>
+        </div>
+    </main>
+
+    <footer style="background-color: var(--bg-module); border-top: var(--border-thin); text-align: center; padding: 2rem; color: var(--text-muted); font-size: 0.9rem;">
+        <p>&copy; Summer 2027 The Rock Baseball Club (Summerlin, NV). All Rights Reserved.</p>
+    </footer>
+</body>
+</html>
