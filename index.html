@@ -332,4 +332,133 @@
 
         <!-- LIVE GAMECHANGER EMBEDDED SCHEDULES MODULE -->
         <section style="margin-bottom: 3.5rem;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:0.5rem;">
+                <h2 style="font-family:'Impact', sans-serif; font-size:2.2rem; text-transform:uppercase; color:#fff; margin:0;">
+                    ⚡ Live GameChanger Division Schedules
+                </h2>
+                <span style="background:#10b981; color:#000; font-size:0.75rem; font-weight:900; padding:0.3rem 0.7rem; border-radius:6px; text-transform:uppercase;">
+                    Real-Time Game Feed
+                </span>
+            </div>
+
+            <div class="gamechanger-schedule-grid">
+                <!-- 18U EMBEDDED SCHEDULE -->
+                <div class="gc-schedule-card">
+                    <div>
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <h3 style="font-family:'Impact', sans-serif; font-size:1.8rem; color:#fff; text-transform:uppercase; margin:0;">18U Showcase Schedule</h3>
+                            <span style="color:#10b981; font-weight:900; font-size:0.8rem;">VARSITY</span>
+                        </div>
+                        <div class="gc-widget-frame">
+                            <div id="gc-schedule-widget-by0a"></div>
+                        </div>
+                    </div>
+                    <a href="https://web.gc.com/teams/QajxhRe8yxv7?utm_source=Web&utm_campaign=team_share_link" target="_blank" style="display:block; text-align:center; background:#10b981; color:#000; font-weight:900; text-transform:uppercase; padding:0.75rem; border-radius:8px; text-decoration:none; font-size:0.85rem;">
+                        ⚾ Open 18U Team Page on GameChanger →
+                    </a>
+                </div>
+
+                <!-- 16U EMBEDDED SCHEDULE -->
+                <div class="gc-schedule-card" style="border-color: #3b82f6; background: linear-gradient(145deg, #0b1528 0%, #080c14 100%); box-shadow: 0 8px 25px rgba(59,130,246,0.2);">
+                    <div>
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <h3 style="font-family:'Impact', sans-serif; font-size:1.8rem; color:#fff; text-transform:uppercase; margin:0;">16U / Hybrid Schedule</h3>
+                            <span style="color:#3b82f6; font-weight:900; font-size:0.8rem;">PROSPECT</span>
+                        </div>
+                        <div class="gc-widget-frame">
+                            <div id="gc-schedule-widget-tyvq"></div>
+                        </div>
+                    </div>
+                    <a href="https://web.gc.com/teams/EXmyvqr5F9UA?utm_source=Web&utm_campaign=team_share_link" target="_blank" style="display:block; text-align:center; background:#3b82f6; color:#fff; font-weight:900; text-transform:uppercase; padding:0.75rem; border-radius:8px; text-decoration:none; font-size:0.85rem;">
+                        ⚾ Open 16U Team Page on GameChanger →
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRO BASEBALL TRAINING FEED MODULE -->
+        <section style="margin-bottom: 3rem;">
+            <h2 style="font-family:'Impact', sans-serif; font-size:2.2rem; text-transform:uppercase; color:#fff; margin-bottom:1rem;">
+                📡 Pro Baseball Training & Development Feed
+            </h2>
+            <div class="rss-grid" id="homepageRssContainer">
+                <div style="color:var(--text-muted);">Loading approved articles...</div>
+            </div>
+        </section>
+    </main>
+
+    <footer>&copy; 2026 The Rock Baseball Club — Summerlin, NV</footer>
+
+    <script>
+        window.scrollTo(0, 0);
+
+        const SUPABASE_URL = "https://lhnizfqdwedvssvsezut.supabase.co";
+        const SUPABASE_ANON_KEY = "sb_publishable_oGrtOIu1em1FXuYY9roobA_VmxuJdyi";
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        async function initHomePage() {
+            window.scrollTo(0, 0);
+
+            let settings = null;
+
+            // 1. SITE SETTINGS, BANNER & COACH NOTES
+            try {
+                let { data } = await supabaseClient.from('site_settings').select('*').eq('id', 'global').single();
+                settings = data;
+                if (settings) {
+                    if (settings.announcement_text && settings.announcement_text.trim() !== '') {
+                        const banner = document.getElementById('liveAnnouncementBar');
+                        banner.innerText = '📢 ' + settings.announcement_text;
+                        banner.style.display = 'block';
+                    }
+
+                    if (settings.coach_notes && settings.coach_notes.trim() !== '') {
+                        document.getElementById('disp_coach_notes').innerText = settings.coach_notes;
+                        document.getElementById('liveCoachNotesBox').style.display = 'block';
+                    }
+                }
+            } catch (err) {
+                console.error("Settings load error:", err);
+            }
+
+            // 2. PLAYERS OF THE WEEK SHOWCASE CARDS
+            try {
+                let potwData = {};
+                if (settings && settings.potw_summary) {
+                    try {
+                        potwData = JSON.parse(settings.potw_summary);
+                    } catch (e) {
+                        potwData = {};
+                    }
+                }
+
+                let potwIds = Array.isArray(potwData.ids) ? potwData.ids : [];
+                let potwHeadlines = (potwData.headlines && typeof potwData.headlines === 'object') ? potwData.headlines : {};
+
+                const potwContainer = document.getElementById('homepagePotwContainer');
+                potwContainer.innerHTML = '';
+
+                if (potwIds.length === 0) {
+                    potwContainer.innerHTML = `<div style="color:var(--text-muted); grid-column:1/-1;">Weekly performers being selected for current tournament schedule...</div>`;
+                } else {
+                    let { data: potwPlayers } = await supabaseClient.from('players').select('*').in('id', potwIds);
+                    if (potwPlayers && potwPlayers.length > 0) {
+                        potwPlayers.forEach(p => {
+                            let photoHtml = p.photo_url 
+                                ? `<img src="${p.photo_url}" class="potw-photo" alt="${p.name}">`
+                                : `<div class="potw-photo" style="display:flex; align-items:center; justify-content:center; color:var(--text-muted); font-weight:700;">⚾ Player Headshot</div>`;
+
+                            let customHeadline = potwHeadlines[p.id] || 'Standout Weekly Performer';
+
+                            potwContainer.innerHTML += `
+                                <div class="potw-card-box">
+                                    <div>
+                                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+                                            <span style="font-size:0.65rem; background:var(--gold-accent); color:#000; font-weight:900; padding:0.2rem 0.5rem; border-radius:4px;">PLAYER OF THE WEEK</span>
+                                            <span style="font-size:0.65rem; color:var(--text-muted); font-weight:800;">${p.team}</span>
+                                        </div>
+                                        ${photoHtml}
+                                        <h3 style="font-family:'Impact', sans-serif; font-size:1.8rem; color:#fff; text-transform:uppercase; margin-bottom:0.2rem; line-height:1;">${p.name}</h3>
+                                        <span style="font-size:0.75rem; color:var(--red-accent); font-weight:800; text-transform:uppercase; display:block; margin-bottom:0.5rem;">${p.pos} \vert{}${p.high_school || 'Summerlin HS'}</span>
+                                        <div style="font-size:0.85rem; color:var(--gold-accent); font-weight:800; line-height:1.4; background:var(--bg-input); padding:0.65rem; border-radius:6px; border:var(--border-thin); margin-bottom:0.75rem;">
+                                            ⭐ ${customHeadline}
