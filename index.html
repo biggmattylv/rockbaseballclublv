@@ -27,7 +27,7 @@
             border: var(--border-thin);
             border-left: 6px solid var(--red-accent);
             border-radius: var(--radius-module);
-            padding: 4rem 2.5rem;
+            padding: 3.5rem 2.5rem;
             margin-bottom: 2rem;
             box-shadow: 0 12px 35px rgba(0, 0, 0, 0.85);
             overflow: hidden;
@@ -50,6 +50,31 @@
             text-shadow: 0 2px 8px rgba(0,0,0,0.95);
             max-width: 780px;
             margin-top: 0.75rem;
+        }
+
+        /* CHAMPIONSHIP BANNER SHOWCASE MODULE */
+        .champions-showcase-module {
+            background: linear-gradient(145deg, #161622 0%, #09090e 100%);
+            border: 2px solid var(--gold-accent);
+            border-radius: var(--radius-module);
+            padding: 1.25rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 12px 35px rgba(245, 158, 11, 0.22);
+        }
+
+        .champions-photo-frame {
+            width: 100%;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #2b2b3a;
+            background: #000;
+        }
+
+        .champions-photo-frame img {
+            display: block;
+            width: 100%;
+            max-height: 680px;
+            object-fit: cover;
         }
 
         .announcement-bar {
@@ -237,8 +262,6 @@
                 <a href="14u.html">14U Roster</a>
                 <a href="16u.html">16U Roster</a>
                 <a href="18u.html">18U Roster</a>
-                <a href="onboarding.html" style="color: var(--green-accent);">📋 Onboarding</a>
-                <a href="sponsors.html" style="color: var(--gold-accent);">🤝 Sponsors</a>
                 <a href="uniforms.html">Uniforms</a>
                 <a href="admin.2.html" class="nav-accent">🔒 Coaches Hub</a>
             </nav>
@@ -254,6 +277,21 @@
             <span class="hero-tag" style="background:var(--red-accent); color:#fff; border:none;">Summerlin, NV Showcase Program</span>
             <h1>Where Future Champions Are Built</h1>
             <p>Developing elite high school student-athletes through advanced player development, competitive tournament play, and direct collegiate recruitment pathways.</p>
+        </section>
+
+        <!-- CHAMPIONSHIP TEAM PHOTO SPOTLIGHT -->
+        <section class="champions-showcase-module">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.85rem;">
+                <span style="background:var(--gold-accent); color:#000; font-weight:900; font-size:0.75rem; padding:0.3rem 0.75rem; border-radius:6px; text-transform:uppercase; letter-spacing:0.5px;">
+                    🏆 Championship Spotlight
+                </span>
+                <span style="color:var(--text-muted); font-size:0.8rem; font-weight:800; text-transform:uppercase;">
+                    The Rock Baseball Club — Summerlin, NV
+                </span>
+            </div>
+            <div class="champions-photo-frame">
+                <img src="brand/champs-fall-2026.webp" alt="18U PG Fall League Champions - Fall 2026">
+            </div>
         </section>
 
         <!-- HEAD COACH'S CORNER NOTES -->
