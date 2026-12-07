@@ -459,6 +459,137 @@
                                         </div>
                                         ${photoHtml}
                                         <h3 style="font-family:'Impact', sans-serif; font-size:1.8rem; color:#fff; text-transform:uppercase; margin-bottom:0.2rem; line-height:1;">${p.name}</h3>
-                                        <span style="font-size:0.75rem; color:var(--red-accent); font-weight:800; text-transform:uppercase; display:block; margin-bottom:0.5rem;">${p.pos} \vert{}${p.high_school || 'Summerlin HS'}</span>
+                                        <span style="font-size:0.75rem; color:var(--red-accent); font-weight:800; text-transform:uppercase; display:block; margin-bottom:0.5rem;">${p.pos} | ${p.high_school || 'Summerlin HS'}</span>
                                         <div style="font-size:0.85rem; color:var(--gold-accent); font-weight:800; line-height:1.4; background:var(--bg-input); padding:0.65rem; border-radius:6px; border:var(--border-thin); margin-bottom:0.75rem;">
                                             ⭐ ${customHeadline}
+                                        </div>
+                                    </div>
+                                    <a href="player.html?id=${p.id}" style="display:block; text-align:center; background:var(--red-accent); color:#fff; font-size:0.75rem; font-weight:800; text-transform:uppercase; padding:0.55rem; border-radius:6px; text-decoration:none;">View Full Profile →</a>
+                                </div>
+                            `;
+                        });
+                    } else {
+                        potwContainer.innerHTML = `<div style="color:var(--text-muted); grid-column:1/-1;">Weekly performers drop after upcoming weekend tournament series.</div>`;
+                    }
+                }
+            } catch (err) {
+                console.error("POTW load error:", err);
+                document.getElementById('homepagePotwContainer').innerHTML = `<div style="color:var(--text-muted); grid-column:1/-1;">Weekly performers updating soon.</div>`;
+            }
+
+            // 3. COACHES MODULE
+            try {
+                let { data: coaches } = await supabaseClient.from('coaches').select('*').eq('active', true).order('display_order', { ascending: true });
+                const coachContainer = document.getElementById('homepageCoachesContainer');
+                coachContainer.innerHTML = '';
+
+                if (!coaches || coaches.length === 0) {
+                    coachContainer.innerHTML = `<div style="color:var(--text-muted); grid-column:1/-1;">Coaching staff profiles loading...</div>`;
+                } else {
+                    coaches.forEach(c => {
+                        let photoDisplay = c.photo_url 
+                            ? `<img src="${c.photo_url}" class="coach-photo-img" alt="${c.name}">`
+                            : `<div class="coach-photo-img" style="display:flex; align-items:center; justify-content:center; color:var(--text-muted); font-weight:700;">🧢 No Photo</div>`;
+
+                        coachContainer.innerHTML += `
+                            <div class="coach-card">
+                                <div>
+                                    ${photoDisplay}
+                                    <h3 style="font-family:'Impact', sans-serif; font-size:1.8rem; text-transform:uppercase; color:#fff; line-height:1; margin-bottom:0.3rem;">${c.name}</h3>
+                                    <span style="font-size:0.75rem; color:var(--red-accent); font-weight:800; text-transform:uppercase; display:block; margin-bottom:0.75rem;">${c.role}</span>
+                                    <div style="font-size:0.85rem; color:var(--text-muted); line-height:1.5; white-space: pre-wrap; max-height:140px; overflow-y:auto; background:var(--bg-input); padding:0.65rem; border-radius:6px; border:var(--border-thin);">${c.bio || 'No bio provided.'}</div>
+                                </div>
+                            </div>
+                        `;
+                    });
+                }
+            } catch (err) {
+                console.error("Coaches load error:", err);
+            }
+
+            // 4. SPONSORS MODULE (STRICT 4-SLOT FILTER WITH IMAGE LOAD FALLBACK)
+            try {
+                let { data: sponsors } = await supabaseClient.from('rss_articles').select('*').eq('source', 'SPONSOR');
+                const sponsorContainer = document.getElementById('homepageSponsorContainer');
+                sponsorContainer.innerHTML = '';
+
+                let validSlots = ['sp_slot_1', 'sp_slot_2', 'sp_slot_3', 'sp_slot_4'];
+                let activeSponsors = (sponsors || []).filter(s => s.approved === true && validSlots.includes(s.id));
+
+                if (activeSponsors.length === 0) {
+                    sponsorContainer.innerHTML = `
+                        <a href="mailto:therocklvbb@gmail.com" class="sponsor-card" style="grid-column: 1 / -1;">
+                            <div style="font-size:2.5rem; margin-bottom:0.5rem;">🤝</div>
+                            <h4 style="color:#fff; font-size:1.1rem; font-weight:800; text-transform:uppercase;">Become an Official Club Sponsor</h4>
+                            <span style="color:var(--text-muted); font-size:0.85rem; margin-top:0.3rem;">Support Summerlin Student-Athletes & High School Showcase Programs</span>
+                        </a>
+                    `;
+                } else {
+                    activeSponsors.forEach(s => {
+                        let logoHtml = (s.snippet && s.snippet.startsWith('http'))
+                            ? `<img src="${s.snippet}" class="sponsor-logo-img" alt="${s.title}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                               <div style="font-size:2.2rem; margin-bottom:0.5rem; display:none;">🤝</div>`
+                            : `<div style="font-size:2.2rem; margin-bottom:0.5rem;">🤝</div>`;
+
+                        sponsorContainer.innerHTML += `
+                            <a href="${s.link || '#'}" target="_blank" class="sponsor-card">
+                                <div>
+                                    ${logoHtml}
+                                    <h4 style="color:#fff; font-size:1rem; font-weight:800; text-transform:uppercase; margin-bottom:0.4rem;">${s.title}</h4>
+                                </div>
+                                <span style="color:var(--red-accent); font-weight:800; font-size:0.75rem; text-transform:uppercase; margin-top:0.75rem;">Visit Sponsor Site →</span>
+                            </a>
+                        `;
+                    });
+                }
+            } catch (err) {
+                console.error("Sponsors load error:", err);
+            }
+
+            // 5. PRO TRAINING RSS FEEDS
+            try {
+                let { data: articles } = await supabaseClient.from('rss_articles').select('*').eq('approved', true).neq('source', 'SPONSOR').neq('source', 'EVENT').order('created_at', { ascending: false });
+                const rssContainer = document.getElementById('homepageRssContainer');
+                rssContainer.innerHTML = '';
+
+                if (!articles || articles.length === 0) {
+                    rssContainer.innerHTML = `<div style="color:var(--text-muted); grid-column:1/-1;">No training articles published yet.</div>`;
+                } else {
+                    articles.forEach(art => {
+                        rssContainer.innerHTML += `
+                            <div class="rss-card">
+                                <div>
+                                    <span style="font-size:0.65rem; color:var(--gold-accent); font-weight:800; text-transform:uppercase;">${art.source}</span>
+                                    <h4>${art.title}</h4>
+                                    <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.5;">${art.snippet}</p>
+                                </div>
+                                <a href="${art.link}" target="_blank" style="display:inline-block; margin-top:1rem; color:var(--red-accent); font-weight:800; font-size:0.8rem; text-transform:uppercase; text-decoration:none;">Read Full Article →</a>
+                            </div>
+                        `;
+                    });
+                }
+            } catch (err) {
+                console.error("RSS load error:", err);
+            }
+        }
+
+        initHomePage();
+    </script>
+
+    <!-- GAMECHANGER LIVE SCHEDULE WIDGET SDK (LOADED SAFELY AFTER SUPABASE) -->
+    <script src="https://widgets.gc.com/static/js/sdk.v1.js" onload="
+        try {
+            window.GC.team.schedule.init({
+                target: '#gc-schedule-widget-by0a',
+                widgetId: '8144e17d-4dff-4613-9eea-506dd1fec46c',
+                maxVerticalGamesVisible: 4,
+            });
+            window.GC.team.schedule.init({
+                target: '#gc-schedule-widget-tyvq',
+                widgetId: '61ff513f-bfbe-454b-9318-d6ff6434874e',
+                maxVerticalGamesVisible: 4,
+            });
+        } catch (e) { console.warn('GC widget init:', e); }
+    "></script>
+</body>
+</html>
