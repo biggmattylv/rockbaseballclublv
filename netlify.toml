@@ -1,7 +1,7 @@
 # ISOLATED TEST BRANCH ONLY — DO NOT MERGE INTO MAIN.
 [build]
   publish = "staging-public"
-  command = "echo Isolated showcase fixture; no database credentials required"
+  command = "echo 'Isolated showcase fixture only'"
 
 [[redirects]]
   from = "/api/showcase"
