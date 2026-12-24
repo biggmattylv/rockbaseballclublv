@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "environment": "staging",
+  "players": [
+    {
+      "id": "01",
+      "name": "Demo player 01",
+      "division": "14U",
+      "position": "RHP / 1B",
+      "jersey": "01",
+      "gradYear": "2029",
+      "school": "Demo High School",
+      "batsThrows": "R/R",
+      "recruitingStatus": "Uncommitted",
+      "bio": "Fictional recruiting profile",
+      "videoUrl": "",
+      "metrics": [
+        {
+          "metric": "Exit velocity (mph)",
+          "value": "75",
+          "date": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "name": "Demo player 02",
+      "division": "16U",
+      "position": "RHP / 1B",
+      "jersey": "02",
+      "gradYear": "2029",
+      "school": "Demo High School",
+      "batsThrows": "R/R",
+      "recruitingStatus": "Uncommitted",
+      "bio": "Fictional recruiting profile",
+      "videoUrl": "",
+      "metrics": [
+        {
+          "metric": "Exit velocity (mph)",
+          "value": "75",
+          "date": "2026-12-01"
+        }
+      ]
+    }
+  ],
+  "teams": [
+    {
+      "id": "t14",
+      "name": "14U Showcase",
+      "division": "14U"
+    },
+    {
+      "id": "t16",
+      "name": "16U Hybrid",
+      "division": "16U"
+    },
+    {
+      "id": "t18",
+      "name": "18U Showcase",
+      "division": "18U"
+    }
+  ],
+  "news": [
+    {
+      "id": "approved",
+      "title": "Demo approved",
+      "type": "Announcement",
+      "date": "2026-12-18",
+      "body": "Fictional club news",
+      "link": ""
+    }
+  ],
+  "sponsors": [
+    {
+      "name": "Demo club partner",
+      "tier": "Gold",
+      "website": "https://example.test/"
+    }
+  ]
+}
